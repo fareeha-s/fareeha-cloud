@@ -75,8 +75,9 @@ function readingListContent() {
   const isClassic = (r: Reading) => !r.kind && r.published < '2000';
   return [
     "What I've read (✓) + my to-read pile (○) on AI, superintelligence and how it shapes our health and relationships",
-    '<span style="font-weight: bold;">on pacing</span>\n' + pacing.join('\n'),
     '<span style="font-weight: bold;">on AI + social health</span>\n' + social.join('\n'),
+    '<span style="font-weight: bold; text-transform: uppercase;">the basics</span>',
+    '<span style="font-weight: bold;">on pacing</span>\n' + pacing.join('\n'),
     '<span style="font-weight: bold;">finished</span>\n' + read.join('\n'),
     group('to read', toRead.filter((r) => !r.kind && !isClassic(r))),
     group('to listen + watch', toRead.filter((r) => r.kind === 'podcast' || r.kind === 'video')),
@@ -93,12 +94,13 @@ const allNotes: NoteItem[] = [
 
 You might've found me through one of my Partifuls where I made you eat an [apple you'd never heard of](note:3). I feel half the fun of finding something great, is sharing it.
 
-These days, I'm mostly sharing [what I'm learning about superintelligence](note:8), and I've just joined [MTS](https://www.mts.now), a team that helps the world make sense of it.
+These days, I'm [researching how to steer AI toward healthier, more connected lives](note:8). During my time at [MTS](https://www.mts.now), meeting the researchers and policymakers shaping AI inspired me to step into the work directly.
 
 <span style="font-weight: bold;">other loves:</span>  
 ▹ pilates with friends (my app, [Kineship](note:2))
 ▹ walking [almost anywhere](note:9)
 ▹ wearing one too many [wearables](note:7) at once
+▹ volunteering with [Family House](https://familyhouseinc.org/ypac/)
 
 If this feels like your kind of world, [say hi](mailto:fareeha@kineship.com) 💛`,
     date: "",
