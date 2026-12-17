@@ -16,7 +16,7 @@ export type NoteItem = {
 
 // The "homework" note (AI reading list). Add essays here; each section always lists the
 // newest (by publish date) first.
-type Reading = { title: string; author: string; url: string; published: string; read: boolean; section?: 'pacing'; kind?: 'podcast' | 'video' | 'book' };
+type Reading = { title: string; author: string; url: string; published: string; read: boolean; section?: 'pacing' | 'social'; kind?: 'podcast' | 'video' | 'book' };
 
 const readings: Reading[] = [
   { title: 'Dario Amodei: Anthropic CEO on Claude, AGI & the Future of AI', author: 'Lex Fridman Podcast', url: 'https://lexfridman.com/dario-amodei/', published: '2024-11', read: false, kind: 'podcast' },
@@ -45,6 +45,15 @@ const readings: Reading[] = [
   { title: 'From AGI to ASI', author: 'Google DeepMind', url: 'https://deepmind.google/research/publications/239142/', published: '2026-06', read: false },
   { title: 'The Future is for Everyone', author: 'Mark Zuckerberg', url: 'https://www.meta.com/thefutureisforeveryone/', published: '2026-08', read: false, section: 'pacing' },
   { title: 'AI 2027', author: 'Daniel Kokotajlo et al.', url: 'https://ai-2027.com', published: '2025-04', read: false },
+  { title: 'How People Ask Claude for Personal Guidance', author: 'Anthropic', url: 'https://www.anthropic.com/research/claude-personal-guidance', published: '2026-04', read: false, section: 'social' },
+  { title: 'How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use', author: 'MIT Media Lab + OpenAI', url: 'https://arxiv.org/abs/2503.17473', published: '2025-03', read: true, section: 'social' },
+  { title: 'Early Methods for Studying Affective Use and Emotional Well-being on ChatGPT', author: 'OpenAI + MIT Media Lab', url: 'https://openai.com/index/affective-use-study', published: '2025-03', read: false, section: 'social' },
+  { title: 'How People Use Claude for Support, Advice, and Companionship', author: 'Anthropic', url: 'https://www.anthropic.com/news/how-people-use-claude-for-support-advice-and-companionship', published: '2025-06', read: true, section: 'social' },
+  { title: 'Artificial Intelligence and Adolescent Well-being', author: 'American Psychological Association', url: 'https://www.apa.org/topics/artificial-intelligence-machine-learning/health-advisory-ai-adolescent-well-being', published: '2025-06', read: true, section: 'social' },
+  { title: 'Talk, Trust, and Trade-Offs: How and Why Teens Use AI Companions', author: 'Common Sense Media', url: 'https://www.commonsensemedia.org/research/talk-trust-and-trade-offs-how-and-why-teens-use-ai-companions', published: '2025-07', read: true, section: 'social' },
+  { title: 'AI Companions Reduce Loneliness', author: 'Julian De Freitas et al.', url: 'https://arxiv.org/abs/2407.19096', published: '2024-07', read: false, section: 'social' },
+  { title: 'Our Epidemic of Loneliness and Isolation', author: 'U.S. Surgeon General', url: 'https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf', published: '2023-05', read: true, section: 'social' },
+  { title: 'Social Relationships and Mortality Risk: A Meta-analytic Review', author: 'Holt-Lunstad, Smith & Layton', url: 'https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1000316', published: '2010-07', read: true, section: 'social' },
 ];
 
 function readingListContent() {
@@ -54,7 +63,8 @@ function readingListContent() {
   const pacing = readings.filter((r) => r.section === 'pacing')
     .sort((a, b) => Number(b.author === 'Dario Amodei') - Number(a.author === 'Dario Amodei') || newestFirst(a, b))
     .map(line);
-  const rest = readings.filter((r) => r.section !== 'pacing');
+  const social = readings.filter((r) => r.section === 'social').sort(newestFirst).map(line);
+  const rest = readings.filter((r) => !r.section);
   const read = rest.filter((r) => r.read).sort(newestFirst).map(line);
   // The to-read pile, grouped under small headings (the heading says what it is,
   // so these lines skip the 🎧/▶/📖 markers)
@@ -64,8 +74,9 @@ function readingListContent() {
     items.length ? `<span style="font-weight: bold;">${heading}</span>\n` + items.map(plain).join('\n') : '';
   const isClassic = (r: Reading) => !r.kind && r.published < '2000';
   return [
-    "AI stuff I've read (✓) + my to-read pile (○)",
+    "What I've read (✓) + my to-read pile (○) on AI, superintelligence and how it shapes our health and relationships",
     '<span style="font-weight: bold;">on pacing</span>\n' + pacing.join('\n'),
+    '<span style="font-weight: bold;">on AI + social health</span>\n' + social.join('\n'),
     '<span style="font-weight: bold;">finished</span>\n' + read.join('\n'),
     group('to read', toRead.filter((r) => !r.kind && !isClassic(r))),
     group('to listen + watch', toRead.filter((r) => r.kind === 'podcast' || r.kind === 'video')),
@@ -82,7 +93,7 @@ const allNotes: NoteItem[] = [
 
 You might've found me through one of my Partifuls where I made you eat an [apple you'd never heard of](note:3). I feel half the fun of finding something great, is sharing it.
 
-These days, I'm mostly sharing [what I'm learning about superintelligence](note:8), and I've just joined [MTS](https://www.mts.now), a team that helps the world make sense of it.
+These days, I'm [researching how to steer AI toward healthier, more connected lives](note:8), something I've thought about for years. [MTS](https://www.mts.now) connected me with the people shaping it and showed me how to get involved.
 
 <span style="font-weight: bold;">other loves:</span>  
 ▹ pilates with friends (my app, [Kineship](note:2))
@@ -106,7 +117,7 @@ Date TBD 🩵`,
   },
   { 
     id: 8, 
-    title: "homework", 
+    title: "research notes", 
     content: readingListContent(),
     date: "25/09/26",
     timeframe: 'recent',
