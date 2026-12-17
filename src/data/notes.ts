@@ -74,7 +74,9 @@ function readingListContent() {
     items.length ? `<span style="font-weight: bold;">${heading}</span>\n` + items.map(plain).join('\n') : '';
   const isClassic = (r: Reading) => !r.kind && r.published < '2000';
   return [
-    "What I've read (✓) + my to-read pile (○) on AI, superintelligence and how it shapes our health and relationships",
+    '<span style="font-weight: bold;">I\'m researching social longevity</span>\nWe\'ll soon be living alongside AGI. I\'m studying how to make sure it helps us stay deeply connected.',
+    '<span style="font-weight: bold;">questions I\'m exploring:</span>\n▹ how does AGI change participation in local community life: volunteering, civic groups, shared spaces?\n▹ as AGI reshapes what people strive for, which new sources of purpose actually predict wellbeing and longevity?\n▹ once AGI can outperform any person at almost anything, what gives people a sense of contribution?',
+    "what I've read (✓) + my to-read pile (○):",
     '<span style="font-weight: bold;">on AI + social health</span>\n' + social.join('\n'),
     '<span style="font-weight: bold; text-transform: uppercase;">the basics</span>',
     '<span style="font-weight: bold;">on pacing</span>\n' + pacing.join('\n'),
