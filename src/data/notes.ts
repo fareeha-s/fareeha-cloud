@@ -75,7 +75,7 @@ function readingListContent() {
   const isClassic = (r: Reading) => !r.kind && r.published < '2000';
   return [
     '<span style="font-weight: bold;">I\'m researching social longevity</span>',
-    '<span style="font-weight: bold;">questions I\'m exploring:</span>\n▹ as AGI restructures sources of meaning, which forms of purpose remain predictive of subjective wellbeing and healthy lifespan?\n▹ how does AGI adoption affect rates of local civic participation (volunteering, community organizations, use of shared public space) at the population level?\n▹ in a post-labor AGI economy, which non-economic forms of contribution sustain individual self-worth and social integration?',
+    '<span style="font-weight: bold;">questions I\'m exploring:</span>\n▹ once AGI is universal, can social connection be quantified as a longevity vital sign, and how much does it predict healthy lifespan relative to physical biomarkers?\n▹ in a post-labor AGI economy, which non-economic forms of contribution sustain individual self-worth and social integration?\n▹ as AGI restructures sources of meaning, which forms of purpose remain predictive of subjective wellbeing and healthy lifespan?',
     "what I've read (✓) + my to-read pile (○):",
     '<span style="font-weight: bold;">on AI + social health</span>\n' + social.join('\n'),
     '<span style="font-weight: bold; text-transform: uppercase;">the basics</span>',
