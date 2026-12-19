@@ -96,7 +96,7 @@ const allNotes: NoteItem[] = [
 
 You might've found me through one of my Partifuls where I made you eat an [apple you'd never heard of](note:3). I feel half the fun of finding something great, is sharing it.
 
-These days, I'm [researching how to steer AI toward healthier, more connected lives](note:8). During my time at [MTS](https://www.mts.now), meeting the researchers and policymakers shaping AI inspired me to step into the work directly.
+These days, I'm [researching how to steer AI toward healthier, more connected lives](note:8). During my time at [MTS](https://www.mts.now), meeting the technical experts and policymakers shaping AI inspired me to step into the work directly.
 
 <span style="font-weight: bold;">other loves:</span>  
 ▹ pilates with friends (my app, [Kineship](note:2))
