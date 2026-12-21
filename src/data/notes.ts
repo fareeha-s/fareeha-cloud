@@ -45,40 +45,49 @@ const readings: Reading[] = [
   { title: 'From AGI to ASI', author: 'Google DeepMind', url: 'https://deepmind.google/research/publications/239142/', published: '2026-06', read: false },
   { title: 'The Future is for Everyone', author: 'Mark Zuckerberg', url: 'https://www.meta.com/thefutureisforeveryone/', published: '2026-08', read: false, section: 'pacing' },
   { title: 'AI 2027', author: 'Daniel Kokotajlo et al.', url: 'https://ai-2027.com', published: '2025-04', read: false },
-  { title: 'How People Ask Claude for Personal Guidance', author: 'Anthropic', url: 'https://www.anthropic.com/research/claude-personal-guidance', published: '2026-04', read: false, section: 'social' },
+  { title: 'How People Ask Claude for Personal Guidance', author: 'Anthropic', url: 'https://www.anthropic.com/research/claude-personal-guidance', published: '2026-04', read: false },
   { title: 'How AI and Human Behaviors Shape Psychosocial Effects of Extended Chatbot Use', author: 'MIT Media Lab + OpenAI', url: 'https://arxiv.org/abs/2503.17473', published: '2025-03', read: true, section: 'social' },
-  { title: 'Early Methods for Studying Affective Use and Emotional Well-being on ChatGPT', author: 'OpenAI + MIT Media Lab', url: 'https://openai.com/index/affective-use-study', published: '2025-03', read: false, section: 'social' },
+  { title: 'Early Methods for Studying Affective Use and Emotional Well-being on ChatGPT', author: 'OpenAI + MIT Media Lab', url: 'https://openai.com/index/affective-use-study', published: '2025-03', read: false },
   { title: 'How People Use Claude for Support, Advice, and Companionship', author: 'Anthropic', url: 'https://www.anthropic.com/news/how-people-use-claude-for-support-advice-and-companionship', published: '2025-06', read: true, section: 'social' },
-  { title: 'Artificial Intelligence and Adolescent Well-being', author: 'American Psychological Association', url: 'https://www.apa.org/topics/artificial-intelligence-machine-learning/health-advisory-ai-adolescent-well-being', published: '2025-06', read: true, section: 'social' },
-  { title: 'Talk, Trust, and Trade-Offs: How and Why Teens Use AI Companions', author: 'Common Sense Media', url: 'https://www.commonsensemedia.org/research/talk-trust-and-trade-offs-how-and-why-teens-use-ai-companions', published: '2025-07', read: true, section: 'social' },
-  { title: 'AI Companions Reduce Loneliness', author: 'Julian De Freitas et al.', url: 'https://arxiv.org/abs/2407.19096', published: '2024-07', read: false, section: 'social' },
+  { title: 'Artificial Intelligence and Adolescent Well-being', author: 'American Psychological Association', url: 'https://www.apa.org/topics/artificial-intelligence-machine-learning/health-advisory-ai-adolescent-well-being', published: '2025-06', read: true },
+  { title: 'Talk, Trust, and Trade-Offs: How and Why Teens Use AI Companions', author: 'Common Sense Media', url: 'https://www.commonsensemedia.org/research/talk-trust-and-trade-offs-how-and-why-teens-use-ai-companions', published: '2025-07', read: true },
+  { title: 'What Makes a Good Life? Lessons from the Longest Study on Happiness', author: 'Robert Waldinger, TED', url: 'https://www.ted.com/talks/robert_waldinger_what_makes_a_good_life_lessons_from_the_longest_study_on_happiness', published: '2015-11', read: true, section: 'social', kind: 'video' },
+  { title: 'AI Companions Reduce Loneliness', author: 'Julian De Freitas et al.', url: 'https://arxiv.org/abs/2407.19096', published: '2024-07', read: false },
   { title: 'Our Epidemic of Loneliness and Isolation', author: 'U.S. Surgeon General', url: 'https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf', published: '2023-05', read: true, section: 'social' },
   { title: 'Social Relationships and Mortality Risk: A Meta-analytic Review', author: 'Holt-Lunstad, Smith & Layton', url: 'https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1000316', published: '2010-07', read: true, section: 'social' },
 ];
 
 function readingListContent() {
   const newestFirst = (a: Reading, b: Reading) => b.published.localeCompare(a.published);
+  const link = (r: Reading) => `${r.kind === 'video' ? '▶ ' : ''}[${r.title}](${r.url}) · ${r.author}`;
+  const social = readings.filter((r) => r.section === 'social')
+    .sort((a, b) => Number(a.author === 'Anthropic') - Number(b.author === 'Anthropic') || newestFirst(a, b))
+    .map(link);
+  return [
+    'Social longevity is the part of how long we live that comes down to our relationships, the way physical longevity comes down to the body and cognitive longevity to the mind. Your relationships help decide how long you live, even if you eat well, exercise and sleep eight hours a night. People with strong relationships have [50% higher odds of survival](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1000316).',
+    'Superintelligence is going to cure cancer and most other diseases, and it\'s also going to change how we spend time with each other. We didn\'t get that part right with social media, and I\'d like for us to do it better with AI.',
+    'As someone who\'s worked across health, AI and human connection, including [Kineship](https://kineship.com), this is the most important problem for me to be working on.',
+    '<span style="font-weight: bold;">questions I\'m exploring</span>\n▹ How can social connection be quantified as a continuous longevity vital sign, at both the individual and population level?\n▹ In a post-labor AGI economy, which shared routines and non-economic forms of contribution can replace work as a primary driver of social integration?\n▹ As well as benchmarks for AI in physical health and drug discovery, what would a population-level social connectedness benchmark look like?',
+    '<span style="font-weight: bold;">work shaping mine</span>\n' + social.join('\n'),
+    'If you\'re working on this too, [say hi](mailto:fareeha@kineship.com)',
+  ].join('\n\n');
+}
+
+function basicsContent() {
+  const newestFirst = (a: Reading, b: Reading) => b.published.localeCompare(a.published);
   const line = (r: Reading) => `${r.read ? '✓' : '○'} ${{ podcast: '🎧 ', video: '▶ ', book: '📖 ' }[r.kind ?? ''] ?? ''}[${r.title}](${r.url}) · ${r.author}`;
-  // "on pacing" leads with Dario's latest, then the rest of that section newest first
   const pacing = readings.filter((r) => r.section === 'pacing')
     .sort((a, b) => Number(b.author === 'Dario Amodei') - Number(a.author === 'Dario Amodei') || newestFirst(a, b))
     .map(line);
-  const social = readings.filter((r) => r.section === 'social').sort(newestFirst).map(line);
   const rest = readings.filter((r) => !r.section);
   const read = rest.filter((r) => r.read).sort(newestFirst).map(line);
-  // The to-read pile, grouped under small headings (the heading says what it is,
-  // so these lines skip the 🎧/▶/📖 markers)
   const plain = (r: Reading) => `○ [${r.title}](${r.url}) · ${r.author}`;
   const toRead = rest.filter((r) => !r.read).sort(newestFirst);
   const group = (heading: string, items: Reading[]) =>
     items.length ? `<span style="font-weight: bold;">${heading}</span>\n` + items.map(plain).join('\n') : '';
   const isClassic = (r: Reading) => !r.kind && r.published < '2000';
   return [
-    '<span style="font-weight: bold;">I\'m researching social longevity</span>',
-    '<span style="font-weight: bold;">questions I\'m exploring:</span>\n▹ once AGI is universal, can social connection be quantified as a longevity vital sign, and how much does it predict healthy lifespan relative to physical biomarkers?\n▹ in a post-labor AGI economy, which non-economic forms of contribution sustain individual self-worth and social integration?\n▹ as AGI restructures sources of meaning, which forms of purpose remain predictive of subjective wellbeing and healthy lifespan?',
     "what I've read (✓) + my to-read pile (○):",
-    '<span style="font-weight: bold;">on AI + social health</span>\n' + social.join('\n'),
-    '<span style="font-weight: bold; text-transform: uppercase;">the basics</span>',
     '<span style="font-weight: bold;">on pacing</span>\n' + pacing.join('\n'),
     '<span style="font-weight: bold;">finished</span>\n' + read.join('\n'),
     group('to read', toRead.filter((r) => !r.kind && !isClassic(r))),
@@ -96,7 +105,7 @@ const allNotes: NoteItem[] = [
 
 You might've found me through one of my Partifuls where I made you eat an [apple you'd never heard of](note:3). I feel half the fun of finding something great, is sharing it.
 
-These days, I'm [researching how to steer AI toward healthier, more connected lives](note:8). During my time at [MTS](https://www.mts.now), meeting the technical experts and policymakers shaping AI inspired me to step into the work directly.
+These days, I'm researching [what superintelligence will do to us socially](note:8). During my time at [MTS](https://x.com/MTSlive), meeting the technical experts and policymakers shaping AI inspired me to step into the work more directly.
 
 <span style="font-weight: bold;">other loves:</span>  
 ▹ pilates with friends (my app, [Kineship](note:2))
@@ -121,8 +130,16 @@ Date TBD 🩵`,
   },
   { 
     id: 8, 
-    title: "research notes", 
+    title: "social longevity", 
     content: readingListContent(),
+    date: "25/09/26",
+    timeframe: 'recent',
+    pinned: false
+  },
+  { 
+    id: 10, 
+    title: "the basics", 
+    content: basicsContent(),
     date: "25/09/26",
     timeframe: 'recent',
     pinned: false
@@ -152,13 +169,13 @@ Lately, I\'ve been wondering if there might be a kind of closeness that fits int
 
 Like when you swap your usual 6pm class for the 5, because your friend\'s going to that one. Or wandering to the farmers\' market the same time as your neighbours... your day suddenly feels a touch warmer.
 
-It might seem small, but I\'ve learned that researchers have documented <a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC5137339/' target='_blank' rel='noopener noreferrer' class='custom-pink-link'>intentional synchrony</a> as a natural human principle rooted in our nervous systems. These overlaps are tied to lower loneliness, better regulation, and long-term wellbeing - all core to how we can rebuild connection at scale.
+It might seem small, but I\'ve learned that researchers have documented <a href='https://pmc.ncbi.nlm.nih.gov/articles/PMC5137339/' target='_blank' rel='noopener noreferrer' class='custom-pink-link'>intentional synchrony</a> as a natural human principle rooted in our nervous systems. These overlaps are tied to lower loneliness, better regulation, and long-term wellbeing.
 
 Surprisingly, almost none of the social platforms we use today are designed to support this. Instead, they often keep us observing each other\'s lives from a distance.
 
-The aim for Kineship is to embrace a gentler kind of togetherness. It doesn\'t ask you to schedule anything or make a plan. It simply shows you when your paths could align—spin, pilates, Barry\'s, whatever your thing is. Some soft cues toward shared presence, and a bit more everyday serendipity.
+The aim for Kineship is to embrace a gentler kind of togetherness. It doesn\'t ask you to schedule anything or make a plan. It simply shows you when your paths could align - spin, pilates, Barry\'s, whatever your favourite class is.
 
-I\'m hoping it makes it just a little easier to say hi, share laughs, linger a bit longer. Even with people you often see around, but don\'t quite know (yet!) As simple as a smoothie after class 😊
+I\'m hoping it makes it a little easier to say hi, and maybe stick around after. Even with people you often see around, but don\'t quite know (yet!) As simple as a smoothie after class 😊
     `,
     date: "02/05/25",
     timeframe: 'recent',
