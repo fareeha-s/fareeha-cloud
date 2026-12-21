@@ -413,7 +413,7 @@ function App() {
   // Select a random unlocked note for the widget display
   const selectedNote = useMemo(() => {
     // Filter out locked notes to ensure we never select a locked note
-    const unlockNotes = notes.filter(note => !note.locked);
+    const unlockNotes = notes.filter(note => !note.locked && !note.notesOnly);
     
     // For first-time visitors, show the hello world note
     if (isFirstVisit) {
@@ -437,7 +437,7 @@ function App() {
   // Function to select a random note for the widget
   const selectRandomNote = () => {
     // Filter out locked notes
-    const availableNotes = notes.filter(note => !note.locked);
+    const availableNotes = notes.filter(note => !note.locked && !note.notesOnly);
     if (availableNotes.length === 0) return selectedNote;
     
     // Select a random note from available notes

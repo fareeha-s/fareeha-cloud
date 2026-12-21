@@ -12,6 +12,8 @@ export type NoteItem = {
   locked?: boolean;
   // Kept in the file but left off the site (e.g. waiting on something to go live)
   hidden?: boolean;
+  // Listed in the notes app only, never on the home widget
+  notesOnly?: boolean;
 };
 
 // The "homework" note (AI reading list). Add essays here; each section always lists the
@@ -140,6 +142,7 @@ Date TBD 🩵`,
     id: 10, 
     title: "the basics", 
     content: basicsContent(),
+    notesOnly: true,
     date: "25/09/26",
     timeframe: 'recent',
     pinned: false
