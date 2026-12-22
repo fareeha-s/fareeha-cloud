@@ -57,6 +57,9 @@ const readings: Reading[] = [
   { title: 'AI Companions Reduce Loneliness', author: 'Julian De Freitas et al.', url: 'https://arxiv.org/abs/2407.19096', published: '2024-07', read: false },
   { title: 'Our Epidemic of Loneliness and Isolation', author: 'U.S. Surgeon General', url: 'https://www.hhs.gov/sites/default/files/surgeon-general-social-connection-advisory.pdf', published: '2023-05', read: true, section: 'social' },
   { title: 'Social Relationships and Mortality Risk: A Meta-analytic Review', author: 'Holt-Lunstad, Smith & Layton', url: 'https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1000316', published: '2010-07', read: true, section: 'social' },
+  { title: 'Concrete Problems in AI Safety', author: 'Amodei, Olah et al.', url: 'https://arxiv.org/abs/1606.06565', published: '2016-06', read: false, section: 'social' },
+  { title: 'Human Aging: Usual and Successful', author: 'Rowe & Kahn', url: 'https://www.science.org/doi/10.1126/science.3299702', published: '1987-07', read: false, section: 'social' },
+  { title: 'The Strength of Weak Ties', author: 'Mark Granovetter', url: 'https://www.journals.uchicago.edu/doi/10.1086/225469', published: '1973-05', read: false, section: 'social' },
 ];
 
 function readingListContent() {
