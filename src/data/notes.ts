@@ -71,7 +71,7 @@ function readingListContent() {
   return [
     'Social longevity is the part of how long we live that comes down to our relationships, the way physical longevity comes down to the body and cognitive longevity to the mind. Your relationships help decide how long you live, even if you eat well, exercise and sleep eight hours a night. People with strong relationships have [50% higher odds of survival](https://journals.plos.org/plosmedicine/article?id=10.1371/journal.pmed.1000316).',
     'Superintelligence is going to cure cancer and most other diseases, and it\'s also going to change how we spend time with each other. We didn\'t really think this through with social media, so I\'d like us to do better this time.',
-    'As someone who\'s worked across health, AI and human connection, including [Kineship](https://kineship.com), this is the most important problem for me to be working on these next few years.',
+    'After working across health, AI and [human connection](https://kineship.com), I feel a responsibility to help with this while it\'s still taking shape, so I\'m now giving it all my focus.',
     '<span style="font-weight: bold;">questions I\'m exploring</span>\n▹ How can social connection be quantified as a continuous longevity vital sign, at both the individual and population level?\n▹ In a post-labor AGI economy, which shared routines and non-economic forms of contribution can replace work as a primary driver of social integration?\n▹ As well as benchmarks for AI in physical health and drug discovery, what would a population-level social connectedness benchmark look like?',
     '<span style="font-weight: bold;">work shaping mine</span>\n' + social.join('\n'),
     'If you\'re working on this too, [say hi](mailto:fareeha@kineship.com)',
