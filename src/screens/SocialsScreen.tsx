@@ -47,10 +47,11 @@ export const SocialsScreen: React.FC<AppScreenProps> = () => {
       isCustomIcon: true
     },
     {
-      name: "empty2",
-      icon: null,
-      url: "#",
-      position: 5
+      name: "trainiac",
+      icon: "./icons/apps/trainiac.png",
+      url: "https://traini.ac/f/igkHwT9cUn6mi_u4uikFcQ",
+      position: 5,
+      isCustomIcon: true
     },
     {
       name: "kineship",
