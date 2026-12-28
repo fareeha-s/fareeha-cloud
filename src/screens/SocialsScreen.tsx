@@ -49,7 +49,7 @@ export const SocialsScreen: React.FC<AppScreenProps> = () => {
     {
       name: "trainiac",
       icon: "./icons/apps/trainiac.png",
-      url: "https://traini.ac/f/igkHwT9cUn6mi_u4uikFcQ",
+      url: "https://apps.apple.com/app/trainiac/id6818912474",
       position: 5,
       isCustomIcon: true
     },
