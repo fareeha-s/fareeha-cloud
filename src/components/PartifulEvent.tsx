@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Shirt, Utensils } from 'lucide-react';
+import { EventCover } from './EventCover';
 import { EventItem } from '../data/events';
 
 // Photos from the night, shown under the invite
@@ -406,15 +407,7 @@ limited capacity! tell us what you'd share 🫶🏼`;
           transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
         >
           <div className="w-full overflow-hidden aspect-square" style={{ maxHeight: '280px' }}>
-            <picture>
-              <source srcSet={eventData?.image?.webp || "./images/partiful/ms-giphy.webp"} type="image/webp" />
-              <img 
-                src={eventData?.image?.fallback || "./images/partiful/ms-fallback.jpg"} 
-                alt={`${eventTitle} Event`} 
-                className="w-full h-full" 
-                style={{ objectFit: 'cover', objectPosition: 'center' }}
-              />
-            </picture>
+            <EventCover key={eventTitle} image={eventData?.image} alt={`${eventTitle} Event`} />
           </div>
         </motion.div>
         

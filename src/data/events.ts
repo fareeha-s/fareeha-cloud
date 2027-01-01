@@ -11,6 +11,8 @@ export type EventItem = {
   spotifyLink?: string;
   spotifyLyrics?: string;
   image?: {
+    avif?: string; // same animation, much smaller; older browsers use webp
+    poster?: string; // still first frame, shown while the animation loads
     webp: string;
     fallback: string;
   };
@@ -42,6 +44,8 @@ We have, once again, wrestled the global supply chain to the ground with our bar
 you bring the tango, we bring the mango 🥭🥰
 see you soon!!`,
     image: {
+      avif: "./images/partiful/mt.avif",
+      poster: "./images/partiful/posters/mt.webp",
       webp: "./images/partiful/mt.webp",
       fallback: "./images/partiful/mt-fallback.jpg"
     },
@@ -71,6 +75,8 @@ limited capacity! tell us what you'd share 🫶🏼`,
     spotifyLink: "https://open.spotify.com/track/0LSLM0zuWRkEYemF7JcfEE?si=EhnHw1mWS1OOC9joykQgOA",
     spotifyLyrics: "surf it scroll it pause it click it cross it crack it ssswitch update it",
     image: {
+      avif: "./images/partiful/ms-giphy.avif",
+      poster: "./images/partiful/posters/ms-giphy.webp",
       webp: "./images/partiful/ms-giphy.webp",
       fallback: "./images/partiful/ms-fallback.jpg"
     },
@@ -96,6 +102,8 @@ one whole hour to celebrate strawberries being in season 😊 🍓 🍓 🍓`,
     spotifyLink: "https://open.spotify.com/track/3Am0IbOxmvlSXro7N5iSfZ",
     spotifyLyrics: "nothing is real...",
     image: {
+      avif: "./images/partiful/sh.avif",
+      poster: "./images/partiful/posters/sh.webp",
       webp: "./images/partiful/sh.webp",
       fallback: "./images/partiful/sh.webp"
     },
@@ -147,6 +155,8 @@ Few things bring us more joy than cooking for others, so there will be lots of b
     spotifyLink: "Potrero Hill, San Francisco, CA",
     spotifyLyrics: "Fareeha",
     image: {
+      avif: "./images/partiful/ti-giphy.avif",
+      poster: "./images/partiful/posters/ti-giphy.webp",
       webp: "./images/partiful/ti-giphy.webp",
       fallback: "./images/partiful/ti-giphy.webp"
     },
@@ -172,6 +182,7 @@ bring a consumer product hot take. hottest take gets a high five`,
     spotifyLink: "Presidio Bowl",
     spotifyLyrics: "Presidio Bowl",
     image: {
+      poster: "./images/partiful/posters/csoc.webp",
       webp: "./images/partiful/csoc.webp",
       fallback: "./images/partiful/csoc.webp"
     },
@@ -196,6 +207,8 @@ You are cordially invited.
 
 dress code: pastels, watercolor washes, artisan details 🪷`,
     image: {
+      avif: "./images/partiful/wc.avif",
+      poster: "./images/partiful/posters/wc.webp",
       webp: "./images/partiful/wc.webp",
       fallback: "./images/partiful/wc.webp"
     },
@@ -280,6 +293,8 @@ Looking forward to seeing everyone.
     spotifyLink: "https://open.spotify.com/track/2gUPyc2cDGKurgULWB8Q2Q?si=Pme9ore3S1KgLXdTee2flQ",
     spotifyLyrics: "Orchestra.",
     image: {
+      avif: "./images/partiful/we.avif",
+      poster: "./images/partiful/posters/we.webp",
       webp: "./images/partiful/we.webp",
       fallback: "./images/partiful/we.webp"
     },
@@ -310,6 +325,8 @@ Entry requires citrus attire (orange, yellow, and/or white) 🍊💛
     spotifyLink: "https://open.spotify.com/track/7r0EUONfPUZ8SD1vu4ro27?si=iwDbBttnTd6hfboxa4tNig",
     spotifyLyrics: "🕵️",
     image: {
+      avif: "./images/partiful/citrus.avif",
+      poster: "./images/partiful/posters/citrus.webp",
       webp: "./images/partiful/citrus.webp",
       fallback: "./images/partiful/citrus.webp"
     },
@@ -338,6 +355,8 @@ See you in the garden 🩷✨
 🥗🍹🌺
 ♦️`,
     image: {
+      avif: "./images/partiful/pg.avif",
+      poster: "./images/partiful/posters/pg.webp",
       webp: "./images/partiful/pg.webp",
       fallback: "./images/partiful/pg.webp"
     },
@@ -375,6 +394,8 @@ we're so back baby!!!
     spotifyLink: "https://open.spotify.com/track/33SNO8AaciGbNaQFkxvPrW?si=uxvU-h8oS2OyyTz3YKwCOA",
     spotifyLyrics: "styles 💚",
     image: {
+      avif: "./images/partiful/kiwi.avif",
+      poster: "./images/partiful/posters/kiwi.webp",
       webp: "./images/partiful/kiwi.webp",
       fallback: "./images/partiful/kiwi.webp"
     },

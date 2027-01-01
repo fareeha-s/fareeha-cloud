@@ -240,10 +240,6 @@ function App() {
     const timer = setTimeout(() => setIsAutoOpening(false), 1200);
     return () => clearTimeout(timer);
   }, []);
-  useEffect(() => {
-    const timer = setTimeout(() => setShowIntroGlow(false), 3500);
-    return () => clearTimeout(timer);
-  }, []);
   const [isHighPerformanceDevice, setIsHighPerformanceDevice] = useState(false);
   const [isNoteDetailView, setIsNoteDetailView] = useState(false);
   const [isEventDetailView, setIsEventDetailView] = useState(false); // Add state for event detail view
